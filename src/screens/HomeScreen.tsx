@@ -12,6 +12,9 @@ const HomeScreen = () => {
       <TouchableOpacity onPress={() => navigation.navigate('BleScreen')}>
         <Text>BLE</Text>
       </TouchableOpacity>
+      <TouchableOpacity onPress={() => navigation.navigate("UserListScreen")}>
+        <Text>Users List</Text>
+      </TouchableOpacity>
     </View>
   );
 };

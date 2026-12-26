@@ -4,3 +4,9 @@ export interface ToDoData {
   todo: string;
   completed: boolean;
 }
+
+export interface UserData {
+  id: number;
+  firstName: string;
+  lastName: string;
+}
