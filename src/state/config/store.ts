@@ -14,6 +14,8 @@ import { combineReducers } from 'redux';
 import { todoSliceReducer } from '../slices/todoSlice';
 import { createSagaMiddleware } from 'redux-saga';
 import rootSaga from '@/saga';
+import { authSliceReducer } from '../slices/authSlice';
+import { api } from './baseQuery';
 
 const sagaMiddleware = createSagaMiddleware();
 
@@ -31,7 +33,9 @@ const persistConfig = {
 // };
 
 const dynamicReducer = {
+  [api.reducerPath]: api.reducer,
   todo: todoSliceReducer,
+  auth: authSliceReducer,
 };
 
 const persistedReducer = persistReducer(
@@ -46,7 +50,9 @@ const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat(sagaMiddleware),
+    })
+      .concat(sagaMiddleware)
+      .concat(api.middleware),
 });
 
 sagaMiddleware.run(rootSaga);
